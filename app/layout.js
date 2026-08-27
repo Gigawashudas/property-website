@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./Navbar";
+import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
 
 const geistSans = Geist({
@@ -26,7 +27,8 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col bg-slate-50">
         <Navbar />
-        {children}
+        <div className="flex-1">{children}</div>
+        <Footer />
         <WhatsAppButton />
       </body>
     </html>
