@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function Footer() {
     return (
-        <footer className="bg-slate-900 dark:bg-slate-950 text-slate-300 mt-16 sm:mt-20 border-t border-slate-800">
+        <footer className="bg-slate-900 dark:bg-slate-950 text-slate-300 border-t border-slate-800">
 
             {/* Main Footer */}
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
