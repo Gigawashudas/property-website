@@ -1,6 +1,7 @@
 import { client, urlFor } from '@/lib/sanity';
 import { singlePropertyQuery } from '@/lib/queries';
 import Image from 'next/image';
+import InquiryForm from '@/app/InquiryForm';
 
 export default async function PropertyPage({ params }) {
     const { slug } = await params;
@@ -15,15 +16,34 @@ export default async function PropertyPage({ params }) {
             <h1 className="text-3xl font-bold mb-2">{property.title}</h1>
             <p className="text-gray-500 mb-4">{property.location}</p>
 
-            {property.images?.[0] && (
-                <div className="relative w-full h-96 mb-6 rounded-lg overflow-hidden">
-                    <Image
-                        src={urlFor(property.images[0]).width(1000).height(600).url()}
-                        alt={property.title}
-                        fill
-                        className="object-cover"
-                    />
-                </div>
+            {property.images && property.images.length > 0 && (
+                <>
+                    {/* Big hero image */}
+                    <div className="relative w-full h-96 mb-3 rounded-lg overflow-hidden">
+                        <Image
+                            src={urlFor(property.images[0]).width(1000).height(600).url()}
+                            alt={property.title}
+                            fill
+                            className="object-cover"
+                        />
+                    </div>
+
+                    {/* Smaller thumbnails for the rest */}
+                    {property.images.length > 1 && (
+                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 mb-6">
+                            {property.images.slice(1).map((img, index) => (
+                                <div key={index} className="relative w-full h-24 rounded-lg overflow-hidden">
+                                    <Image
+                                        src={urlFor(img).width(300).height(200).url()}
+                                        alt={`${property.title} - photo ${index + 2}`}
+                                        fill
+                                        className="object-cover"
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </>
             )}
 
             <div className="flex gap-6 mb-6">
@@ -40,6 +60,8 @@ export default async function PropertyPage({ params }) {
             </div>
 
             <p className="text-gray-700 leading-relaxed">{property.description}</p>
+
+            <InquiryForm propertyTitle={property.title} />
         </main>
     );
 }
