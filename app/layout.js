@@ -23,11 +23,15 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50">
+      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-colors duration-300">
         <Navbar />
-        <div className="flex-1">{children}</div>
+
+        <div className="flex-1">
+          {children}
+        </div>
+
         <Footer />
         <WhatsAppButton />
       </body>
