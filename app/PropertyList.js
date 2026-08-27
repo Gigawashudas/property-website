@@ -10,27 +10,59 @@ export default function PropertyList({ properties }) {
     const [listingType, setListingType] = useState('All');
     const [propertyType, setPropertyType] = useState('All');
     const [maxPrice, setMaxPrice] = useState('');
+    console.log('Price:', properties[0]?.price, typeof properties[0]?.price);
 
     const filtered = properties.filter((property) => {
+        const searchLower = search.toLowerCase();
+
         const matchesSearch =
-            property.title.toLowerCase().includes(search.toLowerCase()) ||
-            property.location.toLowerCase().includes(search.toLowerCase());
+            search === '' ||
+            property.title?.toLowerCase().includes(searchLower) ||
+            property.location?.toLowerCase().includes(searchLower);
 
         const matchesListingType =
-            listingType === 'All' || property.listingType === listingType;
+            listingType === 'All' ||
+            property.listingType === listingType;
 
         const matchesPropertyType =
-            propertyType === 'All' || property.propertyType === propertyType;
+            propertyType === 'All' ||
+            property.propertyType === propertyType;
+
+        // Convert "50,000", "৳50,000", etc. into 50000
+        const propertyPrice = Number(
+            String(property.price ?? '')
+                .replace(/[^\d.]/g, '')
+        );
+
+        const priceLimit = Number(
+            String(maxPrice ?? '')
+                .replace(/[^\d.]/g, '')
+        );
+
+        console.log({
+            title: property.title,
+            originalPrice: property.price,
+            propertyPrice,
+            maxPrice,
+            priceLimit,
+        });
 
         const matchesPrice =
-            maxPrice === '' || property.price <= Number(maxPrice);
+            maxPrice === '' ||
+            (Number.isFinite(propertyPrice) &&
+                Number.isFinite(priceLimit) &&
+                propertyPrice <= priceLimit);
 
-        return matchesSearch && matchesListingType && matchesPropertyType && matchesPrice;
+        return (
+            matchesSearch &&
+            matchesListingType &&
+            matchesPropertyType &&
+            matchesPrice
+        );
     });
 
     return (
         <div>
-            {/* Filter card - overlaps hero */}
             <div className="relative z-10 -mt-16 sm:-mt-10 bg-white rounded-xl shadow-lg p-4 sm:p-6">
                 <div className="flex flex-wrap gap-3">
                     <input
@@ -74,18 +106,13 @@ export default function PropertyList({ properties }) {
                 </div>
             </div>
 
-            {/* Results */}
             <div className="mt-10">
                 <p className="text-sm text-slate-500 mb-4">{filtered.length} properties found</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filtered.map((property) => (
-                        <Link
-                            key={property._id}
-                            href={`/property/${property.slug}`}
-                            className="group bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition"
-                        >
-                            {property.images?.[0] && (
+                        <Link key={property._id} href={`/property/${property.slug}`} className="group bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition">
+                            {property.images && property.images[0] && (
                                 <div className="relative w-full h-48 overflow-hidden">
                                     <Image
                                         src={urlFor(property.images[0]).width(500).height(300).url()}
@@ -103,8 +130,8 @@ export default function PropertyList({ properties }) {
                                 <p className="text-slate-500 text-sm">{property.location}</p>
                                 <p className="text-emerald-600 font-bold mt-2">
                                     {property.listingType === 'For Rent'
-                                        ? `৳${property.price.toLocaleString()}/mo`
-                                        : `৳${property.price.toLocaleString()}`}
+                                        ? `৳${Number(property.price).toLocaleString()}/mo`
+                                        : `৳${Number(property.price).toLocaleString()}`}
                                 </p>
                                 <p className="text-sm text-slate-500 mt-1">
                                     {property.bedrooms} bed • {property.bathrooms} bath • {property.area} sqft

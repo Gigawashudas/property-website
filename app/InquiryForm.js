@@ -36,7 +36,7 @@ export default function InquiryForm({ propertyTitle }) {
             <h2 className="text-xl font-semibold mb-4">Interested in this property?</h2>
 
             {status === 'success' ? (
-                <p className="text-green-600">Thanks! Your message has been sent — we'll get back to you soon.</p>
+                <p className="text-green-600">Thanks!Your message has been sent — we&apos; ll get back to you soon.</p>
             ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
                     <input
