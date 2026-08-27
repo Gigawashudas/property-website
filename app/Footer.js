@@ -37,8 +37,8 @@ export default function Footer() {
                 <div>
                     <p className="text-white font-semibold mb-3">Get in Touch</p>
                     <p className="text-sm text-slate-400 mb-1">Dhaka, Bangladesh</p>
-                    <a href="https://wa.me/8801712345678" target="_blank" rel="noopener noreferrer" className="text-sm text-emerald-500 hover:text-emerald-400 transition">
-                        WhatsApp: +880 1712-345678
+                    <a href="https://wa.me/8801810013848" target="_blank" rel="noopener noreferrer" className="text-sm text-emerald-500 hover:text-emerald-400 transition">
+                        WhatsApp: +880 1810-013848
                     </a>
                 </div>
             </div>
