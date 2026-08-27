@@ -7,6 +7,10 @@ export default async function PropertyPage({ params }) {
     const { slug } = await params;
     const property = await client.fetch(singlePropertyQuery, { slug });
 
+    const whatsappNumber = '8801810013848';
+    const whatsappMessage = `Hi, I'm interested in "${property.title}" (${property.location}). Is it still available?`;
+    const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
     if (!property) {
         return <div className="max-w-4xl mx-auto px-4 py-10">Property not found.</div>;
     }
@@ -59,9 +63,18 @@ export default async function PropertyPage({ params }) {
                 </div>
             </div>
 
+            <a href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-green-500 text-white px-5 py-2 rounded-lg hover:bg-green-600 transition mb-6"
+            >
+                Chat on WhatsApp
+            </a>
+
+
             <p className="text-gray-700 leading-relaxed">{property.description}</p>
 
             <InquiryForm propertyTitle={property.title} />
-        </main>
+        </main >
     );
 }
